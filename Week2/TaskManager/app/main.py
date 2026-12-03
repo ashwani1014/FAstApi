@@ -21,6 +21,8 @@ def health_check():
         "status" : "healthy"
     }
 
+
+
     
 @app.get("/health/database")
 def database_health(db: Session = Depends(get_db)):
