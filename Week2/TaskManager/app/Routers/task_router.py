@@ -37,7 +37,7 @@ def create_task(
 
 
 @router.get("/",response_model=list[TaskResponse])
-def get_all_tasks(db:Session=Depends(gets_db)):
+def get_all_tasks(db:Session=Depends(get_db)):
     tasks=db.query(Task).all()
     
     return tasks
@@ -60,7 +60,7 @@ def get_task(task_id:int,db:Session=Depends(get_db)):
 
 
 @router.patch("/{task_id}",response_model=TaskResponse)
-def update_task(task_id:int,task_data:TaskUpdate,db:Session=Depends(gets_db)):
+def update_task(task_id:int,task_data:TaskUpdate,db:Session=Depends(get_db)):
     task = db.query(Task).filter(
         Task.id == task_id
     ).first()
