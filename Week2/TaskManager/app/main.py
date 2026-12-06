@@ -1,10 +1,19 @@
 from fastapi import FastAPI
+from fastapi import FastAPI
+from app.database.connection import engine
+from app.database.base import Base
+from app.models.task_models import Task
+from app.Routers.task_router import Routers as task_router
+
 
 app=FastAPI(
     title="TaskManager API",
     description ="Task Management System Backend ",
     version="1.0.0"
 )
+
+app.include_router(task_router)
+
 
 @app.get("/")
 def home():
