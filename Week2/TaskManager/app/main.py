@@ -1,10 +1,9 @@
-from fastapi import FastAPI
-from fastapi import FastAPI
-from app.database.connection import engine
+from fastapi import FastAPI, Depends
+from app.database.connection import engine, get_db
+from sqlalchemy.orm import Session
 from app.database.base import Base
 from app.models.task_models import Task
-from app.Routers.task_router import Routers as task_router
-
+from app.Routers.task_router import router as task_router
 
 app=FastAPI(
     title="TaskManager API",
