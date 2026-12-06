@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from datetime import date, datetime
 from typing import Literal
 
+# Scehma Pydantic Validation decide what what data your API Accepts and Return 
 
 class TaskCreate(BaseModel):
 
