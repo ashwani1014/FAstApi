@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine 
-from sqlalchemy import sessionmaker,DeclarativeBase
+from sqlalchemy.orm import sessionmaker,DeclarativeBase
 
 
 load_dotenv()
@@ -38,5 +38,4 @@ def get_db():
     finally:
         db.close()
         
-        
-            
+                                        
