@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from app.models.task_models import Task
 from app.database.connection import get_db
  
 from app.schemas.taskcreate_schema import TaskCreate
